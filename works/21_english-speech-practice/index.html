@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英語スピーチ練習帳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one column, practice list in the middle, control bar pinned to the bottom like a lectern. */
+:root{
+  --bg:#eef1f3; --surface:#ffffff; --ink:#18222c; --muted:#5b6876; --line:#d7dde3;
+  --accent:#1e6b73; --accent-ink:#ffffff; --spot:#fff3c9; --spot-line:#e8c867;
+  --go:#2e9a58; --caution:#d9a51c; --stop:#cc4338;
+  --font-display:"Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-body:"Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-en:"Source Serif 4", Georgia, "Times New Roman", serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11161b; --surface:#1a2128; --ink:#e7ecf0; --muted:#9aa6b2; --line:#2b343d;
+    --accent:#5cb6bf; --accent-ink:#0d1a1c; --spot:#352f17; --spot-line:#8f7a2e;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11161b; --surface:#1a2128; --ink:#e7ecf0; --muted:#9aa6b2; --line:#2b343d;
+  --accent:#5cb6bf; --accent-ink:#0d1a1c; --spot:#352f17; --spot-line:#8f7a2e;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.6;padding-bottom:150px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 0 10px}
+h1{font-family:var(--font-display);font-size:20px;font-weight:700;margin:0;text-wrap:balance}
+h1 small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+h2{font-family:var(--font-display);font-size:16px;margin:0 0 8px}
+.tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px}
+.tabs button{border:0;background:none;padding:6px 12px;border-radius:7px;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);font-weight:700}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:12px;margin-bottom:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+label{color:var(--muted);font-size:13px}
+select,input[type=text],textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+select{max-width:100%}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.modes button{border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:8px 4px;font-size:13px;line-height:1.3}
+.modes button b{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.modes button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.modes button[aria-pressed="true"] b{color:inherit;opacity:.85}
+@media (max-width:480px){.modes{grid-template-columns:repeat(2,1fr)}}
+.mode-note{font-size:13px;color:var(--muted);margin:0}
+.checks{display:flex;gap:14px;flex-wrap:wrap}
+.checks label{display:flex;gap:5px;align-items:center;color:var(--ink);font-size:13px}
+.speed{display:flex;align-items:center;gap:8px}
+.speed output{font-variant-numeric:tabular-nums;min-width:3.2em;font-size:13px}
+.lines{display:grid;gap:6px}
+.line{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;width:100%}
+.line .no{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:3px;min-width:2.2em}
+.line .sp{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:0 6px;margin-right:6px;background:var(--line);color:var(--ink);vertical-align:2px}
+.line.mine .sp{background:var(--accent);color:var(--accent-ink)}
+.line .en{font-family:var(--font-en);font-size:18px;line-height:1.5;transition:filter .2s}
+.line .en.blur{filter:blur(6px);user-select:none}
+.line .en.gone{color:var(--muted);font-family:var(--font-body);font-size:13px}
+.line .en .w{border-radius:4px;padding:0 1px}
+.line .en:not(.blur):not(.gone) .w:hover{background:var(--spot)}
+.line .en .w.hard{text-decoration:underline dotted var(--stop);text-underline-offset:4px}
+.line .en .w.said{background:var(--spot-line);color:#18222c}
+.line .ja{grid-column:2;font-size:13px;color:var(--muted)}
+.line.instant .ja{font-size:16px;color:var(--ink)}
+.line.current{background:var(--spot);border-color:var(--spot-line)}
+.empty{color:var(--muted);font-size:14px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.turn{height:22px;font-size:13px;color:var(--accent);font-weight:700;display:flex;align-items:center;gap:8px}
+.turn .track{flex:1;height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+.turn .fill{height:100%;width:0;background:var(--accent)}
+.controls{display:flex;gap:8px;align-items:center;justify-content:center}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 14px}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700;min-width:7.5em}
+.btn.mic[aria-pressed="true"]{background:var(--stop);border-color:var(--stop);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.check{border-left:4px solid var(--accent)}
+.check .score{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.check .words{font-family:var(--font-en);font-size:17px;line-height:1.7}
+.check .ok{color:var(--go)}
+.check .miss{color:var(--stop);text-decoration:underline wavy;text-underline-offset:4px}
+.check .heard{font-size:13px;color:var(--muted)}
+.item{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:10px;flex-wrap:wrap}
+.item:first-of-type{border-top:0;padding-top:0}
+.item .meta{font-size:12px;color:var(--muted)}
+.tag{font-size:11px;border:1px solid var(--line);border-radius:5px;padding:0 6px;color:var(--muted);margin-left:6px}
+textarea{width:100%;min-height:260px;font-family:var(--font-en);font-size:15px;line-height:1.55}
+input[type=text]{width:100%}
+.help{font-size:13px;color:var(--muted);margin:0}
+.help code{font-family:var(--font-en);background:var(--bg);padding:0 4px;border-radius:4px}
+.sync{font-size:12px;color:var(--muted)}
+.confirm{display:none;gap:8px;align-items:center;font-size:13px}
+.confirm.show{display:flex}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 12px;font-family:var(--font-en);font-size:16px}
+.chip.hard{border-color:var(--stop);color:var(--stop);font-weight:600}
+.chip[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:1px}
+.timer{display:grid;gap:12px;text-align:center;padding:24px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);transition:background .4s,color .4s}
+.timer .clock{font-size:64px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.timer .signal{font-size:14px;font-weight:700}
+.timer.g{background:var(--go);color:#fff}
+.timer.y{background:var(--caution);color:#1b1600}
+.timer.r{background:var(--stop);color:#fff}
+.lights{display:flex;gap:8px;justify-content:center;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.lights span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.lights .lg::before{background:var(--go)} .lights .ly::before{background:var(--caution)} .lights .lr::before{background:var(--stop)}
+[hidden]{display:none !important}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>英語スピーチ練習帳<small>トーストマスターズに向けて、自分の文章で練習する</small></h1>
+    <nav class="tabs" role="tablist">
+      <button role="tab" id="tab-practice" aria-selected="true" data-view="practice">練習</button>
+      <button role="tab" id="tab-words" aria-selected="false" data-view="words">単語</button>
+      <button role="tab" id="tab-library" aria-selected="false" data-view="library">文章</button>
+      <button role="tab" id="tab-timer" aria-selected="false" data-view="timer">タイマー</button>
+    </nav>
+  </header>
+
+  <!-- PRACTICE -->
+  <section id="view-practice">
+    <div class="panel">
+      <div class="row">
+        <label for="textSel">練習する文章</label>
+        <select id="textSel"></select>
+      </div>
+      <div class="modes" id="modes">
+        <button data-mode="overlap" aria-pressed="true">オーバーラッピング<b>見ながら同時に</b></button>
+        <button data-mode="repeat" aria-pressed="false">リピーティング<b>聞いてくり返す</b></button>
+        <button data-mode="shadow" aria-pressed="false">シャドーイング<b>隠して追いかける</b></button>
+        <button data-mode="instant" aria-pressed="false">瞬間英作文<b>訳から英語へ</b></button>
+      </div>
+      <p class="mode-note" id="modeNote"></p>
+      <p class="help">英文の単語をさわるとその単語だけ、番号をさわると文全体を読み上げます。</p>
+      <div class="row">
+        <div class="speed"><label for="rate">速さ</label><input type="range" id="rate" min="0.5" max="1.2" step="0.05" value="0.9"><output id="rateOut">0.90倍</output></div>
+        <label for="voiceSel">声</label><select id="voiceSel"></select>
+        <span id="roleWrap" hidden><label for="roleSel">自分の役</label> <select id="roleSel"></select></span>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="hideEn">英文を隠す</label>
+        <label><input type="checkbox" id="showJa" checked>訳を表示</label>
+        <label><input type="checkbox" id="repeatOne">この文をくり返す</label>
+        <label><input type="checkbox" id="loopAll">最後まで行ったら最初から</label>
+      </div>
+    </div>
+
+    <div class="panel check" id="checkPanel" hidden>
+      <div class="row" style="justify-content:space-between">
+        <h2>声でチェック</h2><span class="score" id="checkScore"></span>
+      </div>
+      <div class="words" id="checkWords"></div>
+      <div class="heard" id="checkHeard"></div>
+    </div>
+
+    <div class="lines" id="lines"></div>
+    <p class="empty" id="noSpeech" hidden>このブラウザでは読み上げが使えません。Chrome や Safari で開いてください。</p>
+  </section>
+
+  <!-- WORDS -->
+  <section id="view-words" hidden>
+    <div class="panel">
+      <h2>単語練習</h2>
+      <p class="help">「<span id="wTitle"></span>」に出てくる単語です。さわるとゆっくり発音します。言いにくい単語は、選んでから「苦手に入れる」を押しましょう。</p>
+      <div class="row">
+        <button class="btn" id="wMark" disabled>選んだ単語を苦手に入れる</button>
+      </div>
+      <div class="chips" id="wChips"></div>
+    </div>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between">
+        <h2>苦手な単語 <span id="hardCount" class="tag"></span></h2>
+        <button class="btn primary" id="wPlayHard">続けて聞く</button>
+      </div>
+      <div class="chips" id="hardChips"></div>
+      <p class="help">苦手な単語は、練習画面の英文でも点線の下線で表示されます。</p>
+    </div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section id="view-library" hidden>
+    <div class="panel" id="editor" hidden>
+      <h2 id="editorHead">文章を編集</h2>
+      <div><label for="edTitle">タイトル</label><input type="text" id="edTitle" placeholder="例：アイスブレーカー原稿"></div>
+      <div><label for="edBody">本文</label><textarea id="edBody" spellcheck="false"></textarea></div>
+      <p class="help">1行に1文。日本語訳は <code>|</code> のあとに書きます。会話は行頭に <code>A:</code> <code>B:</code> をつけると、役ごとに別の声で読み上げます。<br>例） <code>B: Nice to meet you. | はじめまして。</code></p>
+      <div class="row">
+        <button class="btn primary" id="edSave">保存して練習する</button>
+        <button class="btn" id="edCancel">やめる</button>
+        <button class="btn" id="edDelete">削除</button>
+        <span class="confirm" id="delConfirm">本当に削除しますか？ <button class="btn" id="delYes">削除する</button><button class="btn" id="delNo">残す</button></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="row" style="justify-content:space-between">
+        <h2>自分の文章</h2>
+        <button class="btn primary" id="newText">新しく書く</button>
+      </div>
+      <div id="myList"></div>
+      <div class="sync">書いた文章は、このブラウザの中にだけ保存されます（ほかの人やサーバーには送られません）</div>
+    </div>
+
+    <div class="panel">
+      <h2>例文</h2>
+      <p class="help">架空の人物「ミカ」の例文です。「コピーして編集」で自分の文章に書き換えられます。</p>
+      <div id="exList"></div>
+    </div>
+  </section>
+
+  <!-- TIMER -->
+  <section id="view-timer" hidden>
+    <div class="panel">
+      <div class="row"><label for="preset">スピーチの種類</label><select id="preset"></select></div>
+      <div class="lights" id="lights"></div>
+    </div>
+    <div class="timer" id="timerBox">
+      <div class="clock" id="clock">0:00</div>
+      <div class="signal" id="signal">スタートを押して話し始めましょう</div>
+      <div class="row" style="justify-content:center">
+        <button class="btn primary" id="tStart">スタート</button>
+        <button class="btn" id="tReset">リセット</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="bar" id="bar">
+  <div class="wrap">
+    <div class="turn"><span id="turnLabel"></span><div class="track" id="turnTrack" hidden><div class="fill" id="turnFill"></div></div></div>
+    <div class="controls">
+      <button class="btn" id="prev" aria-label="前の文">前へ</button>
+      <button class="btn primary" id="play">再生</button>
+      <button class="btn" id="next" aria-label="次の文">次へ</button>
+      <button class="btn mic" id="mic" aria-pressed="false" hidden>声でチェック</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+
+/* ---------- examples (fictional person "Mika") ---------- */
+const EXAMPLES=[
+{id:"ex-icebreaker",title:"アイスブレーカー（例文）",body:
+`Good evening, Toastmaster, fellow members, and guests. | トーストマスター、会員の皆さん、ゲストの皆さん、こんばんは。
+My name is Mika. Thank you for having me tonight. | ミカです。今夜は迎えてくださってありがとうございます。
+I grew up in a small town by the sea. | 海のそばの小さな町で育ちました。
+Now I live in a big city, and I work as a designer. | 今は大きな街に住み、デザイナーとして働いています。
+Every day, I think about how to make things easy to understand. | 毎日、どうすれば分かりやすくなるかを考えています。
+On weekends, I like to take photos of flowers in the park. | 週末は、公園で花の写真を撮るのが好きです。
+A long time ago, I studied English very hard. | ずっと前、英語を一生懸命勉強していました。
+But life got busy, and I stopped for many years. | でも生活が忙しくなり、何年もやめていました。
+So tonight is a small restart for me. | だから今夜は、私にとって小さな再スタートです。
+I can read English, but I still get nervous when I speak in front of people. | 英語は読めても、人前で話すとまだ緊張してしまいます。
+That is why I joined Toastmasters. | だからトーストマスターズに入りました。
+My goal is to speak with confidence and share my ideas with people around the world. | 自信を持って話し、世界中の人と考えを分かち合えるようになるのが目標です。
+Thank you for listening. I look forward to learning with all of you. | ご清聴ありがとうございました。皆さんと一緒に学べるのを楽しみにしています。`},
+{id:"ex-firstmeeting",title:"初めての例会で（会話・自分はB）",body:
+`A: Hi, welcome! Is this your first time here? | こんにちは、ようこそ！今日が初めてですか？
+B: Yes, it is. I'm Mika. Nice to meet you. | はい、そうです。ミカです。はじめまして。
+A: Nice to meet you, Mika. What brings you to Toastmasters? | はじめまして、ミカ。トーストマスターズに来たきっかけは？
+B: I want to get better at speaking English in front of people. | 人前で英語を話すのがうまくなりたいんです。
+A: That's great. What do you do? | いいですね。お仕事は何を？
+B: I work as a designer. | デザイナーをしています。
+A: Interesting! Do you have any hobbies? | 面白い！趣味はありますか？
+B: I like taking photos of flowers. | 花の写真を撮るのが好きです。
+A: Wow, I'd love to see them sometime. | わあ、いつか見てみたいです。
+B: Thank you! Maybe I'll talk about it in my Ice Breaker speech. | ありがとう！アイスブレーカーのスピーチで話すかもしれません。`}
+];
+
+/* ---------- local storage (this browser only) ---------- */
+function lsGet(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const prefs=Object.assign({rate:0.9,voice:"",mode:"overlap",textId:"ex-icebreaker",showJa:true,loopAll:false},lsGet("sp-prefs",{}));
+function savePrefs(){lsSet("sp-prefs",prefs)}
+let store={texts:lsGet("sp-texts",[])};
+function persist(){lsSet("sp-texts",store.texts)}
+
+/* ---------- parsing ---------- */
+function allTexts(){return store.texts.concat(EXAMPLES)}
+function parse(body){
+  const out=[];
+  String(body||"").split(/\r?\n/).forEach(raw=>{
+    let line=raw.trim(); if(!line) return;
+    let sp="";
+    const m=line.match(/^([A-Za-z][A-Za-z0-9]{0,11})\s*[:：]\s+/);
+    if(m){sp=m[1].toUpperCase(); line=line.slice(m[0].length)}
+    const parts=line.split(/\s*[|｜]\s*/);
+    const en=(parts[0]||"").trim(), ja=parts.slice(1).join(" / ").trim();
+    if(en) out.push({sp,en,ja});
+  });
+  return out;
+}
+const cleanWord=w=>String(w).replace(/[“”"]/g,"").replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g,"").replace(/^'+|'+$/g,"");
+
+/* ---------- speech ---------- */
+const synth=window.speechSynthesis;
+let voices=[], sent=[], speakers=[], idx=0, mode=prefs.mode, myRole="", revealed=new Set();
+let runId=0, playing=false, pending=null, curUtter=null;
+function loadVoices(){
+  if(!synth) return;
+  voices=synth.getVoices().filter(v=>/^en[-_]/i.test(v.lang)||v.lang==="en");
+  const sel=$("voiceSel"); sel.innerHTML="";
+  const order=v=>(/en[-_]US/i.test(v.lang)?0:/en[-_]GB/i.test(v.lang)?1:2);
+  voices.sort((a,b)=>order(a)-order(b)||a.name.localeCompare(b.name));
+  voices.forEach(v=>{const o=document.createElement("option");o.value=v.voiceURI;
+    const acc=/US/i.test(v.lang)?"アメリカ":/GB/i.test(v.lang)?"イギリス":/AU/i.test(v.lang)?"オーストラリア":/IN/i.test(v.lang)?"インド":v.lang;
+    o.textContent=v.name.replace(/\s*\(.*\)$/,"")+"（"+acc+"）";sel.appendChild(o)});
+  if(!voices.length){const o=document.createElement("option");o.textContent="標準の英語";sel.appendChild(o)}
+  if(prefs.voice&&voices.some(v=>v.voiceURI===prefs.voice)) sel.value=prefs.voice;
+}
+function mainVoice(){return voices.find(v=>v.voiceURI===$("voiceSel").value)||voices[0]||null}
+function altVoice(){const m=mainVoice();return voices.find(v=>v!==m&&v.lang===(m&&m.lang))||voices.find(v=>v!==m)||m}
+function rate(){return parseFloat($("rate").value)||0.9}
+function est(en){const w=en.split(/\s+/).length;return w/(2.6*rate())+0.5}
+function speak(s){
+  return new Promise(res=>{
+    if(!synth){res(est(s.en));return}
+    const u=new SpeechSynthesisUtterance(s.en);
+    const second=speakers.length>1&&s.sp&&s.sp===speakers[1];
+    const v=second?altVoice():mainVoice();
+    if(v){u.voice=v;u.lang=v.lang}else u.lang="en-US";
+    u.rate=rate(); u.pitch=second?1.15:1;
+    const t0=performance.now(); let done=false, safety;
+    const fin=()=>{if(done)return;done=true;clearTimeout(safety);if(pending===fin)pending=null;res((performance.now()-t0)/1000)};
+    u.onend=fin; u.onerror=fin; curUtter=u; pending=fin;
+    safety=setTimeout(fin,(est(s.en)*3+6)*1000);
+    synth.speak(u);
+  });
+}
+/* say a single word (or a short list) slowly */
+function sayWords(text,el){
+  if(!synth||!text) return;
+  synth.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  const v=mainVoice(); if(v){u.voice=v;u.lang=v.lang}else u.lang="en-US";
+  u.rate=Math.min(rate(),0.7);
+  if(el){el.classList.add("said");const off=()=>el.classList.remove("said");u.onend=off;u.onerror=off;setTimeout(off,4000)}
+  synth.speak(u);
+}
+function unlock(){ if(!synth)return; try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;synth.speak(u)}catch(e){} }
+function wait(ms,label){
+  return new Promise(res=>{
+    showTurn(label,ms);
+    let done=false;
+    const fin=()=>{if(done)return;done=true;clearTimeout(t);if(pending===fin)pending=null;hideTurn();res()};
+    const t=setTimeout(fin,ms); pending=fin;
+  });
+}
+function showTurn(label,ms){
+  $("turnLabel").textContent=label||"";
+  const tr=$("turnTrack"), f=$("turnFill");
+  if(!label){tr.hidden=true;return}
+  tr.hidden=false; f.style.transition="none"; f.style.width="0"; void f.offsetWidth;
+  f.style.transition="width "+ms+"ms linear"; f.style.width="100%";
+}
+function hideTurn(){$("turnLabel").textContent="";$("turnTrack").hidden=true}
+function stop(){
+  runId++; playing=false;
+  if(synth) synth.cancel();
+  if(pending) pending();
+  hideTurn(); updateControls();
+}
+async function run(from){
+  if(!sent.length) return;
+  const my=++runId; playing=true; updateControls();
+  let i=from;
+  while(i<sent.length){
+    if(my!==runId) return;
+    idx=i; renderCurrent(true);
+    const s=sent[i], mine=!!myRole&&s.sp===myRole;
+    if(mode==="instant"){
+      revealed.delete(i); renderCurrent();
+      await wait(Math.round((est(s.en)*1.5+2)*1000),"あなたの番：訳を見て英語で言ってみよう");
+      if(my!==runId) return;
+      revealed.add(i); renderCurrent();
+      await speak(s); if(my!==runId) return;
+      await wait(900,"");
+    }else if(mode==="repeat"){
+      let d=mine?est(s.en):await speak(s);
+      if(my!==runId) return;
+      await wait(Math.round(d*1200+700),mine?"あなたの番：自分のセリフを言おう":"あなたの番：同じように言ってみよう");
+    }else{
+      if(mine) await wait(Math.round(est(s.en)*1000+400),"あなたの番：自分のセリフを言おう");
+      else await speak(s);
+      if(my!==runId) return;
+      await wait(mode==="shadow"?150:300,"");
+    }
+    if(my!==runId) return;
+    if($("repeatOne").checked) continue;
+    i++;
+    if(i>=sent.length&&$("loopAll").checked) i=0;
+  }
+  if(my===runId){playing=false;hideTurn();updateControls()}
+}
+async function playOne(i){
+  stop(); idx=i; if(mode==="instant") revealed.add(i); renderCurrent();
+  const my=runId; await speak(sent[i]); if(my===runId) updateControls();
+}
+
+/* ---------- hard words (per text, this browser only) ---------- */
+let hard=new Set();
+function loadHard(){hard=new Set(lsGet("sp-hard-"+prefs.textId,[]))}
+function saveHard(){lsSet("sp-hard-"+prefs.textId,[...hard])}
+
+/* ---------- rendering ---------- */
+const NOTES={
+  overlap:"英文を見ながら、音声と同時に声を重ねて読みます。まずはここから。",
+  repeat:"1文ずつ流れて、そのあとに間があきます。間の時間に同じように言ってみましょう。",
+  shadow:"英文を隠して、音声を少し遅れて追いかけます。慣れたら速さを上げましょう。",
+  instant:"日本語訳だけを見て英語で言います。考える時間のあと、答えの英文が流れます。"
+};
+function setMode(m,fromUser){
+  mode=m; prefs.mode=m; savePrefs();
+  document.querySelectorAll("#modes button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===m)));
+  $("modeNote").textContent=NOTES[m];
+  if(fromUser){ stop(); $("hideEn").checked=(m==="shadow"); revealed.clear(); }
+  renderList();
+}
+function fillEn(el,text){
+  el.textContent="";
+  String(text).split(/(\s+)/).forEach(tok=>{
+    if(!tok) return;
+    if(/^\s+$/.test(tok)){el.appendChild(document.createTextNode(tok));return}
+    const w=document.createElement("span"); w.className="w"; w.textContent=tok;
+    if(hard.has(cleanWord(tok).toLowerCase())) w.classList.add("hard");
+    el.appendChild(w);
+  });
+}
+function renderList(){
+  const box=$("lines"); box.innerHTML="";
+  if(!sent.length){const p=document.createElement("p");p.className="empty";p.textContent="この文章には英文がありません。「文章」タブで書き足してください。";box.appendChild(p);return}
+  sent.forEach((s,i)=>{
+    const b=document.createElement("button"); b.className="line"; b.dataset.i=i; b.type="button";
+    const no=document.createElement("span"); no.className="no"; no.textContent=String(i+1).padStart(2,"0");
+    const body=document.createElement("span");
+    if(s.sp){const sp=document.createElement("span");sp.className="sp";sp.textContent=s.sp;body.appendChild(sp)}
+    const en=document.createElement("span"); en.className="en"; body.appendChild(en);
+    const ja=document.createElement("span"); ja.className="ja"; ja.textContent=s.ja||"";
+    b.append(no,body,ja);
+    b.addEventListener("click",e=>{
+      const w=e.target.closest(".w");
+      if(w&&!en.classList.contains("blur")&&!en.classList.contains("gone")){
+        stop(); idx=i; renderCurrent(); sayWords(cleanWord(w.textContent),w); return;
+      }
+      if(playing){stop();unlock();run(i)} else playOne(i);
+    });
+    box.appendChild(b);
+  });
+  renderCurrent();
+}
+function renderCurrent(scroll){
+  const hide=$("hideEn").checked, showJa=$("showJa").checked;
+  document.querySelectorAll("#lines .line").forEach(row=>{
+    const i=+row.dataset.i, s=sent[i], en=row.querySelector(".en"), ja=row.querySelector(".ja");
+    row.classList.toggle("current",i===idx);
+    row.classList.toggle("mine",!!myRole&&s.sp===myRole);
+    row.classList.toggle("instant",mode==="instant");
+    if(mode==="instant"){
+      const open=revealed.has(i);
+      if(open) fillEn(en,s.en); else en.textContent="（英文はタップで表示）";
+      en.classList.toggle("gone",!open); en.classList.remove("blur");
+      ja.hidden=false; ja.textContent=s.ja||"（訳がありません。「文章」タブで | のあとに訳を書けます）";
+    }else{
+      fillEn(en,s.en); en.classList.remove("gone"); en.classList.toggle("blur",hide);
+      ja.textContent=s.ja||""; ja.hidden=!showJa||!s.ja;
+    }
+  });
+  if(scroll){const cur=document.querySelector("#lines .line.current");
+    if(cur){const r=cur.getBoundingClientRect(); if(r.top<80||r.bottom>window.innerHeight-160) cur.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}
+}
+function updateControls(){
+  $("play").textContent=playing?"停止":"再生";
+  $("prev").disabled=!sent.length; $("next").disabled=!sent.length; $("play").disabled=!sent.length;
+}
+function fillTextSel(){
+  const sel=$("textSel"); sel.innerHTML="";
+  const add=(label,list)=>{if(!list.length)return;const g=document.createElement("optgroup");g.label=label;
+    list.forEach(t=>{const o=document.createElement("option");o.value=t.id;o.textContent=t.title||"無題";g.appendChild(o)});sel.appendChild(g)};
+  add("自分の文章",store.texts); add("例文",EXAMPLES);
+  sel.value=prefs.textId;
+}
+function loadText(id,keepIdx){
+  const t=allTexts().find(x=>x.id===id)||EXAMPLES[0];
+  stop(); prefs.textId=t.id; savePrefs(); $("textSel").value=t.id;
+  sent=parse(t.body);
+  speakers=[...new Set(sent.map(s=>s.sp).filter(Boolean))];
+  const rs=$("roleSel"); rs.innerHTML='<option value="">なし（全部聞く）</option>';
+  speakers.forEach(s=>{const o=document.createElement("option");o.value=s;o.textContent=s+" の役";rs.appendChild(o)});
+  $("roleWrap").hidden=speakers.length<2;
+  const savedRole=lsGet("sp-role-"+t.id,"");
+  myRole=speakers.includes(savedRole)?savedRole:""; rs.value=myRole;
+  if(!keepIdx||idx>=sent.length) idx=0;
+  revealed.clear(); $("checkPanel").hidden=true;
+  loadHard(); selectedWord="";
+  renderList(); renderWords(); updateControls();
+}
+
+/* ---------- words tab ---------- */
+let selectedWord="";
+function wordList(){
+  const seen=new Map();
+  sent.forEach(s=>s.en.split(/\s+/).forEach(tok=>{
+    const w=cleanWord(tok); if(!w) return;
+    const k=w.toLowerCase(); if(!seen.has(k)) seen.set(k,w);
+  }));
+  return [...seen.entries()];
+}
+function chip(k,w,isHardList){
+  const b=document.createElement("button"); b.type="button";
+  b.className="chip"+(hard.has(k)?" hard":""); b.textContent=w;
+  b.setAttribute("aria-pressed",String(!isHardList&&selectedWord===k));
+  b.onclick=()=>{ sayWords(w); if(!isHardList){selectedWord=k; renderWords();} };
+  return b;
+}
+function renderWords(){
+  const t=allTexts().find(x=>x.id===prefs.textId);
+  $("wTitle").textContent=t?(t.title||"無題"):"";
+  const list=wordList(), box=$("wChips"); box.innerHTML="";
+  if(!list.length){const p=document.createElement("p");p.className="empty";p.textContent="単語がありません。";box.appendChild(p)}
+  list.forEach(([k,w])=>box.appendChild(chip(k,w,false)));
+  const hb=$("hardChips"); hb.innerHTML="";
+  const hl=list.filter(([k])=>hard.has(k));
+  if(!hl.length){const p=document.createElement("p");p.className="empty";p.textContent="まだありません。上の単語を選んで「苦手に入れる」を押すと、ここに集まります。";hb.appendChild(p)}
+  hl.forEach(([k,w])=>hb.appendChild(chip(k,w,true)));
+  $("hardCount").textContent=hl.length+"語";
+  $("wPlayHard").disabled=!hl.length;
+  const mk=$("wMark");
+  mk.disabled=!selectedWord;
+  mk.textContent=selectedWord&&hard.has(selectedWord)?"選んだ単語を苦手から外す":"選んだ単語を苦手に入れる";
+}
+$("wMark").onclick=()=>{
+  if(!selectedWord) return;
+  if(hard.has(selectedWord)) hard.delete(selectedWord); else hard.add(selectedWord);
+  saveHard(); renderWords(); renderCurrent();
+};
+$("wPlayHard").onclick=()=>{
+  const words=wordList().filter(([k])=>hard.has(k)).map(([,w])=>w);
+  if(words.length) sayWords(words.join(". "));
+};
+
+/* ---------- library ---------- */
+let editingId=null;
+function renderLibrary(){
+  const my=$("myList"); my.innerHTML="";
+  if(!store.texts.length){const p=document.createElement("p");p.className="empty";p.textContent="まだありません。「新しく書く」か、下の例文をコピーして始めましょう。";my.appendChild(p)}
+  store.texts.forEach(t=>my.appendChild(itemRow(t,false)));
+  const ex=$("exList"); ex.innerHTML="";
+  EXAMPLES.forEach(t=>ex.appendChild(itemRow(t,true)));
+}
+function itemRow(t,isEx){
+  const d=document.createElement("div"); d.className="item";
+  const info=document.createElement("div");
+  const title=document.createElement("div"); title.textContent=t.title||"無題";
+  if(isEx){const tag=document.createElement("span");tag.className="tag";tag.textContent="例文";title.appendChild(tag)}
+  const meta=document.createElement("div"); meta.className="meta"; meta.textContent=parse(t.body).length+"文";
+  info.append(title,meta);
+  const btns=document.createElement("div"); btns.className="row";
+  const p=document.createElement("button"); p.className="btn"; p.textContent="練習する";
+  p.onclick=()=>{loadText(t.id);showView("practice")};
+  const e=document.createElement("button"); e.className="btn"; e.textContent=isEx?"コピーして編集":"編集";
+  e.onclick=()=>isEx?openEditor(null,{title:t.title.replace(/（例文）/,""),body:t.body}):openEditor(t.id);
+  btns.append(p,e); d.append(info,btns); return d;
+}
+function openEditor(id,preset){
+  editingId=id;
+  const t=id?store.texts.find(x=>x.id===id):null;
+  $("editorHead").textContent=t?"文章を編集":"新しい文章";
+  $("edTitle").value=t?t.title:(preset?preset.title:"");
+  $("edBody").value=t?t.body:(preset?preset.body:"");
+  $("edDelete").hidden=!t; $("delConfirm").classList.remove("show");
+  $("editor").hidden=false; $("edTitle").focus();
+  $("editor").scrollIntoView({block:"start"});
+}
+function closeEditor(){$("editor").hidden=true;editingId=null}
+$("newText").onclick=()=>openEditor(null);
+$("edCancel").onclick=closeEditor;
+$("edSave").onclick=()=>{
+  const title=$("edTitle").value.trim()||"無題", body=$("edBody").value;
+  let id=editingId;
+  if(id){const t=store.texts.find(x=>x.id===id); t.title=title; t.body=body; t.updated=Date.now()}
+  else{id="t"+Date.now().toString(36); store.texts.unshift({id,title,body,updated:Date.now()})}
+  persist(); closeEditor(); renderLibrary(); fillTextSel(); loadText(id); showView("practice");
+};
+$("edDelete").onclick=()=>$("delConfirm").classList.add("show");
+$("delNo").onclick=()=>$("delConfirm").classList.remove("show");
+$("delYes").onclick=()=>{
+  store.texts=store.texts.filter(x=>x.id!==editingId);
+  persist(); closeEditor(); renderLibrary(); fillTextSel();
+  if(!allTexts().some(t=>t.id===prefs.textId)) loadText(EXAMPLES[0].id);
+};
+
+/* ---------- views ---------- */
+function showView(v){
+  ["practice","words","library","timer"].forEach(n=>{$("view-"+n).hidden=n!==v;$("tab-"+n).setAttribute("aria-selected",String(n===v))});
+  $("bar").hidden=v!=="practice";
+  document.body.style.paddingBottom=v==="practice"?"150px":"24px";
+  if(v!=="practice") stop();
+  if(v==="words") renderWords();
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>showView(b.dataset.view));
+
+/* ---------- controls ---------- */
+$("play").onclick=()=>{ if(playing){stop();return} unlock(); stopCheckSilently(); run(idx) };
+$("prev").onclick=()=>{const was=playing;stop();idx=Math.max(0,idx-1);renderCurrent(true);if(was){unlock();run(idx)}};
+$("next").onclick=()=>{const was=playing;stop();idx=Math.min(sent.length-1,idx+1);renderCurrent(true);if(was){unlock();run(idx)}};
+document.querySelectorAll("#modes button").forEach(b=>b.onclick=()=>setMode(b.dataset.mode,true));
+$("textSel").onchange=e=>loadText(e.target.value);
+$("rate").oninput=e=>{$("rateOut").textContent=(+e.target.value).toFixed(2)+"倍";prefs.rate=+e.target.value;savePrefs()};
+$("voiceSel").onchange=e=>{prefs.voice=e.target.value;savePrefs()};
+$("roleSel").onchange=e=>{myRole=e.target.value;lsSet("sp-role-"+prefs.textId,myRole);renderCurrent()};
+$("hideEn").onchange=()=>renderCurrent();
+$("showJa").onchange=e=>{prefs.showJa=e.target.checked;savePrefs();renderCurrent()};
+$("loopAll").onchange=e=>{prefs.loopAll=e.target.checked;savePrefs()};
+
+/* ---------- voice check (browser speech recognition: Chrome / Android) ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null, heard="", partial="", checking=false, listening=false;
+function words(t){return String(t).toLowerCase().replace(/[“”"]/g,"").replace(/[^a-z0-9'\s-]/g," ").replace(/-/g," ").split(/\s+/).filter(Boolean).map(w=>w.replace(/^'+|'+$/g,""))}
+function compare(target,said){
+  const T=target.split(/\s+/).filter(Boolean), tw=T.map(w=>words(w).join("")), sw=words(said);
+  const n=tw.length,m=sw.length, L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=tw[i]&&tw[i]===sw[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const ok=new Array(n).fill(false); let i=0,j=0;
+  while(i<n&&j<m){ if(tw[i]&&tw[i]===sw[j]){ok[i]=true;i++;j++} else if(L[i+1][j]>=L[i][j+1]) i++; else j++; }
+  tw.forEach((w,k)=>{if(!w)ok[k]=true});
+  return {T,ok,score:n?Math.round(ok.filter(Boolean).length/n*100):0};
+}
+function showCheck(final){
+  const s=sent[idx]; if(!s) return;
+  $("checkPanel").hidden=false;
+  const said=(heard+" "+partial).trim();
+  const r=compare(s.en,said);
+  const box=$("checkWords"); box.innerHTML="";
+  r.T.forEach((w,k)=>{const sp=document.createElement("span");sp.className=r.ok[k]?"ok":"miss";sp.textContent=w;box.append(sp," ")});
+  $("checkScore").textContent=final?(r.score+"%"):"聞いています…";
+  $("checkHeard").textContent="聞き取った英語："+(said||"（まだ聞き取れていません）");
+}
+function setListening(on){
+  listening=on;
+  $("mic").setAttribute("aria-pressed",String(on));
+  $("mic").textContent=on?"言い終わった":"声でチェック";
+}
+function stopCheckSilently(){ if(listening&&rec){checking=false;try{rec.stop()}catch(e){}} }
+function initRecognition(){
+  if(!SR) return;
+  rec=new SR(); rec.lang="en-US"; rec.interimResults=true; rec.continuous=true;
+  rec.onresult=e=>{
+    let fin="", tmp="";
+    for(let i=0;i<e.results.length;i++){const r=e.results[i]; if(r.isFinal) fin+=" "+r[0].transcript; else tmp+=" "+r[0].transcript;}
+    heard=fin.trim(); partial=tmp.trim();
+    if(checking) showCheck(false);
+  };
+  rec.onerror=e=>{
+    if(e.error==="not-allowed"||e.error==="service-not-allowed"){
+      checking=false; $("mic").hidden=true;
+      $("checkPanel").hidden=false; $("checkScore").textContent="";
+      $("checkWords").textContent="マイクが使えませんでした。";
+      $("checkHeard").textContent="ブラウザの設定で、このページのマイクを許可してください。";
+    }
+  };
+  rec.onend=()=>{ setListening(false); if(checking){checking=false;showCheck(true)} };
+  $("mic").hidden=false;
+}
+$("mic").onclick=()=>{
+  if(!rec) return;
+  if(listening){ try{rec.stop()}catch(e){} return }
+  stop(); heard=""; partial=""; checking=true;
+  try{ rec.start(); setListening(true); }
+  catch(e){ checking=false; $("checkPanel").hidden=false; $("checkWords").textContent="マイクが使えませんでした。"; $("checkHeard").textContent="もう一度押してみてください。"; return }
+  $("checkPanel").hidden=false; $("checkWords").textContent=sent[idx]?sent[idx].en:""; $("checkScore").textContent="聞いています…"; $("checkHeard").textContent="今の文を英語で言ってみてください。言い終わったらもう一度ボタンを押します。";
+};
+
+/* ---------- timer ---------- */
+const PRESETS=[
+  {name:"アイスブレーカー（4〜6分）",g:240,y:300,r:360},
+  {name:"通常スピーチ（5〜7分）",g:300,y:360,r:420},
+  {name:"テーブルトピックス（1〜2分）",g:60,y:90,r:120},
+  {name:"論評（2〜3分）",g:120,y:150,r:180}
+];
+let tState={start:0,acc:0,running:false,h:null};
+const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+PRESETS.forEach((p,i)=>{const o=document.createElement("option");o.value=i;o.textContent=p.name;$("preset").appendChild(o)});
+function preset(){return PRESETS[+$("preset").value]||PRESETS[0]}
+function renderLights(){const p=preset();$("lights").innerHTML=
+  '<span class="lg">グリーン '+fmt(p.g)+'</span><span class="ly">イエロー '+fmt(p.y)+'</span><span class="lr">レッド '+fmt(p.r)+'</span>'}
+function tick(){
+  const s=tState.acc+(tState.running?(performance.now()-tState.start)/1000:0), p=preset(), box=$("timerBox");
+  $("clock").textContent=fmt(s);
+  box.classList.remove("g","y","r");
+  let msg=tState.running||s>0?"話し続けましょう":"スタートを押して話し始めましょう";
+  if(s>=p.r){box.classList.add("r");msg="レッド：まとめに入って終わりましょう"}
+  else if(s>=p.y){box.classList.add("y");msg="イエロー：そろそろ締めくくり"}
+  else if(s>=p.g){box.classList.add("g");msg="グリーン：最低時間をクリア"}
+  if(!tState.running&&s>0) msg+="（一時停止中）";
+  $("signal").textContent=msg;
+}
+$("tStart").onclick=()=>{
+  if(tState.running){tState.acc+=(performance.now()-tState.start)/1000;tState.running=false;clearInterval(tState.h);$("tStart").textContent="再開"}
+  else{tState.start=performance.now();tState.running=true;tState.h=setInterval(tick,250);$("tStart").textContent="一時停止"}
+  tick();
+};
+$("tReset").onclick=()=>{clearInterval(tState.h);tState={start:0,acc:0,running:false,h:null};$("tStart").textContent="スタート";tick()};
+$("preset").onchange=()=>{renderLights();tick()};
+renderLights(); tick();
+
+/* ---------- init ---------- */
+$("rate").value=prefs.rate; $("rateOut").textContent=(+prefs.rate).toFixed(2)+"倍";
+$("showJa").checked=prefs.showJa; $("loopAll").checked=prefs.loopAll;
+if(!synth){$("noSpeech").hidden=false}else{loadVoices(); if(typeof synth.addEventListener==="function") synth.addEventListener("voiceschanged",loadVoices); else synth.onvoiceschanged=loadVoices}
+fillTextSel(); renderLibrary();
+setMode(prefs.mode,false); $("hideEn").checked=(prefs.mode==="shadow");
+loadText(prefs.textId);
+updateControls();
+initRecognition();
+})();
+</script>
+</body>
+</html>

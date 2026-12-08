@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<rect width="800" height="500" fill="#e8eff0"/>
+<text x="120" y="120" font-size="20" fill="#1e6b73" opacity="0.5">✦</text><text x="680" y="140" font-size="20" fill="#1e6b73" opacity="0.5">✦</text>
+<path d="M230 150 h300 a28 28 0 0 1 28 28 v110 a28 28 0 0 1 -28 28 h-190 l-46 40 v-40 h-64 a28 28 0 0 1 -28 -28 v-110 a28 28 0 0 1 28 -28 z" fill="#fffdf9" stroke="#1e6b73" stroke-width="5"/>
+<text x="380" y="222" font-size="40" text-anchor="middle" fill="#1e6b73" font-family="Georgia, serif" font-weight="700">Hello,</text>
+<text x="380" y="272" font-size="30" text-anchor="middle" fill="#18222c" font-family="Georgia, serif">I'm <tspan style="text-decoration:underline">nervous</tspan>.</text>
+<path d="M590 205 q18 28 0 56" fill="none" stroke="#e8c867" stroke-width="6" stroke-linecap="round"/>
+<path d="M612 188 q30 45 0 90" fill="none" stroke="#e8c867" stroke-width="6" stroke-linecap="round"/>
+<circle cx="200" cy="390" r="12" fill="#2e9a58"/><circle cx="232" cy="390" r="12" fill="#d9a51c"/><circle cx="264" cy="390" r="12" fill="#cc4338"/>
+<text x="400" y="472" font-size="18" font-family="sans-serif" fill="#18222c" text-anchor="middle" opacity="0.75">英語スピーチ練習帳</text>
+</svg>
