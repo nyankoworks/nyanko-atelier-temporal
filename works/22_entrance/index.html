@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>入口｜にゃんこの時空アトリエ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#15171a);--card:light-dark(#ffffff,#1e2125);--ink:light-dark(#1d2024,#eceef0);--muted:light-dark(#5f6670,#a2a9b1);--line:light-dark(#e3e1db,#2e3237);
+--c1:light-dark(#2f6f8f,#7cc0e0);--c2:light-dark(#b0472f,#f08f74);--c3:light-dark(#7a5ab8,#b9a0ee);--c4:light-dark(#3d8a4f,#86cf96);--c5:light-dark(#6b6f76,#b4b9bf)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip}
+.wrap{max-width:880px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,16px) 48px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--c1);outline-offset:3px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 22px;font-size:15px}
+.door{display:flex;gap:18px;align-items:center;text-decoration:none;background:var(--c1);color:#fff;border-radius:18px;padding:20px 22px;margin-bottom:30px}
+.door svg{flex:none;width:64px;height:64px}
+.door b{display:block;font-size:20px;line-height:1.3}
+.door span{font-size:14px;opacity:.9}
+.door:hover{filter:brightness(1.06)}
+.shelf{margin-bottom:28px}
+.shelf h2{display:flex;align-items:center;gap:10px;font-size:18px;margin:0 0 12px}
+.shelf h2::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--k)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.card{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--k);border-radius:12px;padding:12px 14px;min-height:44px}
+.card b{display:block;font-size:16px;line-height:1.4}
+.card span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.card:hover{border-color:var(--k)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>入口</h1>
+<p class="lead">アトリエの作品をまとめたページです。下の青いボタンは、作った本人だけが開ける置き場への入口です。</p>
+
+<a class="door" href="https://claude.ai/artifact/B3m9QPd5tRzWvDLCwjmyxy">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="6" width="40" height="54" rx="6" fill="#ffffff" opacity=".18"/><rect x="18" y="12" width="28" height="48" rx="3" fill="#ffffff" opacity=".9"/><circle cx="39" cy="38" r="2.6" fill="#2f6f8f"/><rect x="29" y="22" width="6" height="8" rx="2" fill="#2f6f8f" opacity=".75"/><path d="M28 23v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#2f6f8f" stroke-width="2" opacity=".75"/></svg>
+  <div><b>自分用の入口</b><span>Claudeで作ったアプリの置き場（本人のみ）</span></div>
+</a>
+
+<div id="shelves"></div>
+</div>
+
+<script>
+{
+const W="../";
+const SHELVES=[
+ {name:"作品",k:"--c2",items:[
+  ["ボンボンドロップ地図ゲーム","01_bonbon-drop-map-game"],
+  ["バナー・LP制作QAツール","03_banner-lp-qa-tools"],
+  ["しまとら","05_shimatora"],
+  ["検索広告モニタリング Patrol","06_ad-monitoring-patrol"],
+  ["お仕事紹介","11_services"],
+  ["楽天アフィリエイト記事","13_rakuten-affiliate"],
+  ["バナーアタリボード","18_banner-atari-board"],
+  ["着物 × 生成AI コラージュ（Instagram）","https://www.instagram.com/kimono.japan.collage/"]]},
+ {name:"作りかけ",k:"--c3",items:[
+  ["子供のネタ漫画","02_kids-neta-manga"],
+  ["Word→PDF変換ツール","04_word-to-pdf"],
+  ["写真ギャラリー","07_photo-gallery"],
+  ["百階建ての家ポートフォリオ","08_hundred-floor-house"],
+  ["LP サーモブロック塗料","10_lp-thermoblock"],
+  ["子供の学習カード","12_kids-study-cards"],
+  ["バナー・LP制作","14_banner-lp-works"],
+  ["動画練習","15_video-practice"],
+  ["バナー制作","19_banner-portfolio"]]},
+ {name:"自分用",k:"--c4",items:[
+  ["AIノート","16_ai-note"],
+  ["生成AIパスポート 第1章","20_genai-passport-cards"],
+  ["英語スピーチ練習帳","21_english-speech-practice"]]},
+ {name:"アトリエ",k:"--c5",items:[
+  ["にゃんこの時空アトリエ（作品一覧）","../../index.html"]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const url=p=>/^https?:/.test(p)||p.startsWith("../")?p:W+p+"/index.html";
+document.getElementById("shelves").innerHTML=SHELVES.map(s=>
+ `<section class="shelf" style="--k:var(${s.k})"><h2>${esc(s.name)}</h2><div class="grid">`+
+ s.items.map(([t,p])=>`<a class="card" href="${esc(url(p))}"><b>${esc(t)}</b><span>${/^https?:/.test(p)?"外部サイト":(p.startsWith("../")?"トップページ":esc(p.split("_")[0])+"番")}</span></a>`).join("")+
+ `</div></section>`).join("");
+}
+</script>
+</body>
+</html>
