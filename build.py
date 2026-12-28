@@ -951,15 +951,8 @@ def main():
     else:
         staff_section = ""
 
-    # AIノートへのリンクは「ローカル（自分のPC）で見るときだけ」表示。
-    # GitHub Actions（公開ビルド）では出さない＝公開サイトには非公開ページのリンクを出さない。
-    # AIノートは claude.ai上の自分専用ツール（保存できる版）に飛ばす。
-    # 自分だけの入口なので、公開ビルド（GitHub Actions）では出さない。
+    # 個人用ページへのリンクは、公開しているこのコードに書かない（個人用の入口は別に管理）。
     nav = ""
-    if os.environ.get("GITHUB_ACTIONS") != "true":
-        ainote_url = "https://claude.ai/code/artifact/ec7d3bf2-cddf-4d07-b793-770a7c8d0727"
-        nav = (f'<a class="nav-ainote" href="{ainote_url}" target="_blank" rel="noopener">'
-               f'💬 AIノート（自分専用）</a>')
 
     page = PAGE_TEMPLATE.format(
         title=html.escape(CONFIG["site_title"]),
